@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDISC Hub — Standards Reference Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050d1a;
+    --surface: #0b1929;
+    --surface2: #0f2035;
+    --surface3: #132642;
+    --border: #1e3a5c;
+    --border2: #254a73;
+    --accent: #00c8ff;
+    --accent2: #00e5b0;
+    --accent3: #ff6b35;
+    --accent4: #a78bfa;
+    --text: #e8f4ff;
+    --text2: #8ab4d4;
+    --text3: #4a7a9b;
+    --gold: #ffd166;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Playfair Display', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 0 2rem;
+    background: linear-gradient(180deg, #020810 0%, transparent 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 0;
+    gap: 1.5rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 0.7rem;
+    color: #000;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-text h1 {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .logo-text span {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    flex: 1;
+    max-width: 480px;
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 0.65rem 1rem 0.65rem 2.8rem;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+  }
+
+  .search-wrap input::placeholder { color: var(--text3); }
+  .search-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,200,255,0.1);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(0,229,176,0.08);
+    border: 1px solid rgba(0,229,176,0.25);
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 2rem 2rem;
+  }
+
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-title .hl { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text2);
+    max-width: 620px;
+    line-height: 1.7;
+  }
+
+  /* ── STATS ── */
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 1.6rem;
+    font-weight: 500;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(5,13,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-inner::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 1rem 1.5rem;
+    color: var(--text3);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tab-btn:hover { color: var(--text2); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-count {
+    background: var(--surface3);
+    border-radius: 10px;
+    padding: 0.1rem 0.45rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--text3);
+  }
+
+  .tab-btn.active .tab-count {
+    background: rgba(0,200,255,0.15);
+    color: var(--accent);
+  }
+
+  /* ── MAIN CONTENT ── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .section-desc {
+    font-size: 0.85rem;
+    color: var(--text2);
+    margin-top: 0.4rem;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    transition: all 0.25s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    transition: opacity 0.2s;
+    opacity: 0;
+  }
+
+  .card:hover {
+    border-color: var(--border2);
+    background: var(--surface2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  /* color variants */
+  .card-blue::before { background: linear-gradient(180deg, var(--accent), transparent); }
+  .card-green::before { background: linear-gradient(180deg, var(--accent2), transparent); }
+  .card-orange::before { background: linear-gradient(180deg, var(--accent3), transparent); }
+  .card-purple::before { background: linear-gradient(180deg, var(--accent4), transparent); }
+  .card-gold::before { background: linear-gradient(180deg, var(--gold), transparent); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.8rem;
+    gap: 0.5rem;
+  }
+
+  .version-badge {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  .badge-blue { background: rgba(0,200,255,0.12); color: var(--accent); border: 1px solid rgba(0,200,255,0.25); }
+  .badge-green { background: rgba(0,229,176,0.12); color: var(--accent2); border: 1px solid rgba(0,229,176,0.25); }
+  .badge-orange { background: rgba(255,107,53,0.12); color: var(--accent3); border: 1px solid rgba(255,107,53,0.25); }
+  .badge-purple { background: rgba(167,139,250,0.12); color: var(--accent4); border: 1px solid rgba(167,139,250,0.25); }
+  .badge-gold { background: rgba(255,209,102,0.12); color: var(--gold); border: 1px solid rgba(255,209,102,0.25); }
+  .badge-latest { background: rgba(0,229,176,0.2); color: var(--accent2); border: 1px solid var(--accent2); animation: pulse 2s infinite; }
+
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.6rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text3);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .meta-item span { color: var(--text2); }
+
+  .card-desc {
+    font-size: 0.8rem;
+    color: var(--text2);
+    line-height: 1.5;
+    margin-top: 0.7rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-link {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: gap 0.2s;
+  }
+
+  .card-link:hover { gap: 0.5rem; }
+
+  .card-tags {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    padding: 0.1rem 0.4rem;
+    background: var(--surface3);
+    border-radius: 3px;
+    color: var(--text3);
+  }
+
+  /* ── CT TABLE ── */
+  .ct-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+
+  thead { background: var(--surface3); }
+
+  th {
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 400;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td { background: var(--surface2); }
+
+  .td-mono {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+  }
+
+  .td-date {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text2);
+  }
+
+  .td-note {
+    font-size: 0.8rem;
+    color: var(--text2);
+  }
+
+  /* ── TA GRID ── */
+  .ta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .ta-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ta-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .ta-card:hover { transform: translateY(-2px); border-color: var(--border2); background: var(--surface2); }
+  .ta-card:hover::after { opacity: 1; }
+
+  .ta-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .ta-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .ta-version { font-family: var(--mono); font-size: 0.7rem; color: var(--text3); margin-bottom: 0.5rem; }
+  .ta-desc { font-size: 0.78rem; color: var(--text2); line-height: 1.5; }
+
+  .ta-domains {
+    margin-top: 0.8rem;
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-right: 0.3rem;
+  }
+
+  .filter-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.35rem 0.9rem;
+    color: var(--text2);
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: rgba(0,200,255,0.1);
+    border-color: rgba(0,200,255,0.4);
+    color: var(--accent);
+  }
+
+  /* ── INFO PANEL ── */
+  .info-panel {
+    background: linear-gradient(135deg, rgba(0,200,255,0.05), rgba(0,229,176,0.03));
+    border: 1px solid rgba(0,200,255,0.2);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .info-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .info-text { font-size: 0.82rem; color: var(--text2); line-height: 1.6; }
+  .info-text strong { color: var(--accent); font-weight: 600; }
+
+  /* ── HIDDEN ── */
+  .hidden { display: none !important; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-text {
+    font-size: 0.75rem;
+    color: var(--text3);
+    line-height: 1.6;
+  }
+
+  .footer-text a { color: var(--accent); text-decoration: none; }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .footer-links a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text3);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .header-inner { flex-wrap: wrap; }
+    .header-badge { display: none; }
+    .search-wrap { max-width: 100%; flex: 1 1 100%; order: 3; }
+    .hero { padding: 2rem 1rem 1.5rem; }
+    main { padding: 1.5rem 1rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .ta-grid { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem 1rem; flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .section.active .cards-grid,
+  .section.active .ta-grid,
+  .section.active .ct-table-wrap { animation: fadeIn 0.3s ease; }
+
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text3);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">CDISC</div>
+      <div class="logo-text">
+        <h1>CDISC Hub</h1>
+        <span>Life Science Standards Portal</span>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="globalSearch" placeholder="Search standards, versions, domains…" autocomplete="off">
+    </div>
+    <div class="header-badge"><div class="dot"></div> Standards Reference</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-title">Your <span class="hl">CDISC Standards</span><br>Reference in One Place</div>
+  <div class="hero-sub">Access all SDTM Models, Implementation Guides, Therapeutic Area Guidelines, and Controlled Terminology versions — curated for clinical data managers and statisticians.</div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">SDTM Models</div></div>
+    <div class="stat"><div class="stat-num">8</div><div class="stat-label">SDTM IGs</div></div>
+    <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Therapeutic Areas</div></div>
+    <div class="stat"><div class="stat-num">60+</div><div class="stat-label">CT Packages</div></div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<nav class="nav-tabs">
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="showTab('sdtm-model', this)">⬡ SDTM Models <span class="tab-count">8</span></button>
+    <button class="tab-btn" onclick="showTab('sdtm-ig', this)">📋 SDTM IG <span class="tab-count">8</span></button>
+    <button class="tab-btn" onclick="showTab('ta-guides', this)">🧬 Therapeutic Areas <span class="tab-count">22</span></button>
+    <button class="tab-btn" onclick="showTab('cdisc-ct', this)">🏷 Controlled Terminology <span class="tab-count">60+</span></button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- ══════════ SDTM MODELS ══════════ -->
+  <section id="sdtm-model" class="section active">
+    <div class="section-header">
+      <div>
+        <div class="section-title">SDTM Models</div>
+        <div class="section-desc">Study Data Tabulation Model — foundational structure for clinical trial data</div>
+      </div>
+    </div>
+    <div class="info-panel">
+      <div class="info-icon">ℹ️</div>
+      <div class="info-text">The <strong>SDTM Model</strong> defines the conceptual structure for organizing clinical study data into a standard format. Each version builds on the previous with enhanced metadata, domain definitions, and structural rules for submission to <strong>FDA & PMDA</strong>.</div>
+    </div>
+    <div class="cards-grid" id="modelCards">
+
+      <div class="card card-blue" data-search="sdtm model v1.8 2022 latest">
+        <div class="card-header">
+          <div class="card-title">Study Data Tabulation Model v1.8</div>
+          <span class="version-badge badge-latest">LATEST</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2022</span></div>
+          <div class="meta-item">📄 <span>SDTM v1.8</span></div>
+        </div>
+        <div class="card-desc">Introduces enhanced metadata descriptors, updated variable-level attributes, and improved handling of EPOCH and timing variables. Aligned with CDASH and ADaM harmonization efforts.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">Foundational</span><span class="tag">FDA</span><span class="tag">PMDA</span></div>
+        </div>
+      </div>
+
+      <div class="card card-blue" data-search="sdtm model v1.7 2020">
+        <div class="card-header">
+          <div class="card-title">Study Data Tabulation Model v1.7</div>
+          <span class="version-badge badge-blue">v1.7</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2020</span></div>
+          <div class="meta-item">📄 <span>SDTM v1.7</span></div>
+        </div>
+        <div class="card-desc">Added new observation classes for Findings About Events and Interventions. Expanded timing variable documentation and enhanced general observation class rules.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">General Obs</span><span class="tag">Timing</span></div>
+        </div>
+      </div>
+
+      <div class="card card-blue" data-search="sdtm model v1.6 2017">
+        <div class="card-header">
+          <div class="card-title">Study Data Tabulation Model v1.6</div>
+          <span class="version-badge badge-blue">v1.6</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2017</span></div>
+          <div class="meta-item">📄 <span>SDTM v1.6</span></div>
+        </div>
+        <div class="card-desc">Introduced new dataset-level metadata requirements and clarified rules for SUPPQUAL datasets. Updated variable naming conventions and expanded controlled terminology integration.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">Metadata</span><span class="tag">SUPPQUAL</span></div>
+        </div>
+      </div>
+
+      <div class="card card-blue" data-search="sdtm model v1.5 2015">
+        <div class="card-header">
+          <div class="card-title">Study Data Tabulation Model v1.5</div>
+          <span class="version-badge badge-blue">v1.5</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2015</span></div>
+          <div class="meta-item">📄 <span>SDTM v1.5</span></div>
+        </div>
+        <div class="card-desc">Introduced the Associated Persons (AP) concept and new subject-level information domains. Enhanced representation of complex clinical trial designs.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">Assoc Persons</span><span class="tag">Trial Design</span></div>
+        </div>
+      </div>
+
+      <div class="card card-blue" data-search="sdtm model v1.4 2013">
+        <div class="card-header">
+          <div class="card-title">Study Data Tabulation Model v1.4</div>
+          <span class="version-badge badge-blue">v1.4</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2013</span></div>
+          <div class="meta-item">📄 <span>SDTM v1.4</span></div>
+        </div>
+        <div class="card-desc">Updated guidance on EPOCH and TAETORD variables. Refined event and intervention class definitions with improved cross-referencing to FDA technical conformance guides.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">EPOCH</span><span class="tag">Events</span></div>
+        </div>
+      </div>
+
+      <div class="card card-blue" data-search="sdtm model v1.3 2011">
+        <div class="card-header">
+          <div class="card-title">Study Data Tabulation Model v1.3</div>
+          <span class="version-badge badge-blue">v1.3</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2011</span></div>
+          <div class="meta-item">📄 <span>SDTM v1.3</span></div>
+        </div>
+        <div class="card-desc">Introduced new variable roles and added clarity to the Findings, Events, and Interventions general observation classes. Expanded special-purpose domain guidance.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">Variable Roles</span><span class="tag">Special Purpose</span></div>
+        </div>
+      </div>
+
+      <div class="card card-blue" data-search="sdtm model v1.2 2008">
+        <div class="card-header">
+          <div class="card-title">Study Data Tabulation Model v1.2</div>
+          <span class="version-badge badge-blue">v1.2</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2008</span></div>
+          <div class="meta-item">📄 <span>SDTM v1.2</span></div>
+        </div>
+        <div class="card-desc">Major revision establishing the three general observation classes (Findings, Events, Interventions) as the core framework. Introduced standardized domain codes.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">Core Framework</span></div>
+        </div>
+      </div>
+
+      <div class="card card-blue" data-search="sdtm model v1.1 2004 original">
+        <div class="card-header">
+          <div class="card-title">Study Data Tabulation Model v1.1</div>
+          <span class="version-badge badge-blue">v1.1</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2004</span></div>
+          <div class="meta-item">📄 <span>SDTM v1.1</span></div>
+        </div>
+        <div class="card-desc">The original published SDTM model establishing the foundational principles of subject-centric, domain-based clinical data organization for regulatory submissions.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">Original</span><span class="tag">Historic</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ SDTM IG ══════════ -->
+  <section id="sdtm-ig" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">SDTM Implementation Guides</div>
+        <div class="section-desc">Domain-specific implementation guidance for human clinical trials</div>
+      </div>
+    </div>
+    <div class="info-panel">
+      <div class="info-icon">ℹ️</div>
+      <div class="info-text">The <strong>SDTM IG</strong> provides detailed domain-level specifications including dataset structures, variable definitions, controlled terms, and examples for implementing the SDTM model in real clinical trial submissions.</div>
+    </div>
+    <div class="cards-grid" id="igCards">
+
+      <div class="card card-green" data-search="sdtm ig v3.5 2023 latest implementation guide">
+        <div class="card-header">
+          <div class="card-title">SDTM Implementation Guide v3.5</div>
+          <span class="version-badge badge-latest">LATEST</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2023</span></div>
+          <div class="meta-item">📦 <span>SDTM v1.8</span></div>
+          <div class="meta-item">🏛 <span>FDA · PMDA</span></div>
+        </div>
+        <div class="card-desc">Most current IG for human clinical trials. Adds new domains, refined RELREC guidance, updated EPOCH handling, and aligns with FDA Study Data Technical Conformance Guide requirements.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm/sdtmig-v3-5" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">FDA Required</span><span class="tag">PMDA</span><span class="tag">Current</span></div>
+        </div>
+      </div>
+
+      <div class="card card-green" data-search="sdtm ig v3.4 2020 implementation guide human clinical">
+        <div class="card-header">
+          <div class="card-title">SDTM Implementation Guide v3.4</div>
+          <span class="version-badge badge-green">v3.4</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2020</span></div>
+          <div class="meta-item">📦 <span>SDTM v1.7</span></div>
+          <div class="meta-item">🏛 <span>FDA · PMDA</span></div>
+        </div>
+        <div class="card-desc">Added Findings About (FA) domain, Disease Milestone timing, protocol deviation handling enhancements, and improved guidance on EPOCH and ELEMENT datasets.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm/sdtmig-v3-4" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">FA Domain</span><span class="tag">Disease Milestone</span></div>
+        </div>
+      </div>
+
+      <div class="card card-green" data-search="sdtm ig v3.3 2015 implementation guide">
+        <div class="card-header">
+          <div class="card-title">SDTM Implementation Guide v3.3</div>
+          <span class="version-badge badge-green">v3.3</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2015</span></div>
+          <div class="meta-item">📦 <span>SDTM v1.5</span></div>
+        </div>
+        <div class="card-desc">Introduced new special-purpose domains (RELREC, CO), updated pharmacokinetics domain (PC/PP) guidance, and introduced the Reproductive System findings domain.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm/sdtmig-v3-3" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">RELREC</span><span class="tag">PK/PD</span></div>
+        </div>
+      </div>
+
+      <div class="card card-green" data-search="sdtm ig v3.2 2013 implementation guide">
+        <div class="card-header">
+          <div class="card-title">SDTM Implementation Guide v3.2</div>
+          <span class="version-badge badge-green">v3.2</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2013</span></div>
+          <div class="meta-item">📦 <span>SDTM v1.4</span></div>
+        </div>
+        <div class="card-desc">Clarified timing variable usage (VISITNUM, EPOCH), added new domains for Trial Summary (TS) variables and expanded SUPPQUAL guidance with new qualifier examples.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm/sdtmig-v3-2" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">TS Domain</span><span class="tag">Timing</span></div>
+        </div>
+      </div>
+
+      <div class="card card-green" data-search="sdtm ig v3.1.3 2012 implementation guide">
+        <div class="card-header">
+          <div class="card-title">SDTM Implementation Guide v3.1.3</div>
+          <span class="version-badge badge-green">v3.1.3</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2012</span></div>
+          <div class="meta-item">📦 <span>SDTM v1.3</span></div>
+        </div>
+        <div class="card-desc">Added new domains for Device Events (DE), Subject Characteristics (SC), and expanded guidance for study reference tables. Improved cross-domain linking examples.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm/sdtmig-v3-1-3" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">Device Events</span><span class="tag">SC Domain</span></div>
+        </div>
+      </div>
+
+      <div class="card card-green" data-search="sdtm ig v3.1.2 2008 implementation guide">
+        <div class="card-header">
+          <div class="card-title">SDTM Implementation Guide v3.1.2</div>
+          <span class="version-badge badge-green">v3.1.2</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2008</span></div>
+          <div class="meta-item">📦 <span>SDTM v1.2</span></div>
+        </div>
+        <div class="card-desc">Widely used version establishing domain-by-domain implementation guidance. Introduced standard PK concentration (PC) and PK parameters (PP) domains for pharmacokinetics data.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm/sdtmig-v3-1-2" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">PK Domains</span><span class="tag">Historic</span></div>
+        </div>
+      </div>
+
+      <div class="card card-green" data-search="sdtm ig v3.1.1 2006 implementation guide">
+        <div class="card-header">
+          <div class="card-title">SDTM Implementation Guide v3.1.1</div>
+          <span class="version-badge badge-green">v3.1.1</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2006</span></div>
+          <div class="meta-item">📦 <span>SDTM v1.2</span></div>
+        </div>
+        <div class="card-desc">Minor revision to v3.1 addressing errata, clarifying domain structures for AE, CM, EX, and LB domains. Improved alignment with FDA submission guidance of that era.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">AE</span><span class="tag">CM</span><span class="tag">LB</span></div>
+        </div>
+      </div>
+
+      <div class="card card-green" data-search="sdtm ig v3.1 2004 original implementation guide">
+        <div class="card-header">
+          <div class="card-title">SDTM Implementation Guide v3.1</div>
+          <span class="version-badge badge-green">v3.1</span>
+        </div>
+        <div class="card-meta">
+          <div class="meta-item">📅 <span>2004</span></div>
+          <div class="meta-item">📦 <span>SDTM v1.1</span></div>
+        </div>
+        <div class="card-desc">The original SDTM IG establishing the first complete set of standard clinical domains. Defined the foundational domains: DM, AE, CM, DS, EX, LB, MH, VS, and trial design datasets.</div>
+        <div class="card-footer">
+          <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank" class="card-link">View on CDISC →</a>
+          <div class="card-tags"><span class="tag">Original</span><span class="tag">DM · AE · EX</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ THERAPEUTIC AREAS ══════════ -->
+  <section id="ta-guides" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Therapeutic Area Guidelines</div>
+        <div class="section-desc">Domain-level extensions for specific therapeutic areas — TAUG series</div>
+      </div>
+    </div>
+    <div class="info-panel">
+      <div class="info-icon">ℹ️</div>
+      <div class="info-text">Therapeutic Area User Guides (TAUGs) extend the base SDTM IG with <strong>disease-specific domains, custom variables, and controlled terminology</strong> tailored for individual therapeutic areas. They do not replace SDTM IG but supplement it.</div>
+    </div>
+    <div class="filter-bar">
+      <span class="filter-label">Filter:</span>
+      <button class="filter-btn active" onclick="filterTA('all', this)">All</button>
+      <button class="filter-btn" onclick="filterTA('oncology', this)">Oncology</button>
+      <button class="filter-btn" onclick="filterTA('cardiovascular', this)">Cardiovascular</button>
+      <button class="filter-btn" onclick="filterTA('neuro', this)">Neuroscience</button>
+      <button class="filter-btn" onclick="filterTA('infectious', this)">Infectious Disease</button>
+      <button class="filter-btn" onclick="filterTA('metabolic', this)">Metabolic</button>
+    </div>
+    <div class="ta-grid" id="taGrid">
+
+      <!-- Oncology -->
+      <div class="ta-card" data-ta="oncology" style="--ta-color: #ff6b35;" data-search="oncology tumor cancer sdtm taug">
+        <div class="ta-icon" style="background: rgba(255,107,53,0.12);">🔬</div>
+        <div class="ta-title" style="color: #ff6b35;">Oncology</div>
+        <div class="ta-version">TAUG-Onc v2.0 | 2020</div>
+        <div class="ta-desc">Tumor response, lesion tracking, prior therapies, and cancer staging. Includes RS (Disease Response), TR (Tumor Results), TU (Tumor Identification) domains.</div>
+        <div class="ta-domains"><span class="tag">RS</span><span class="tag">TR</span><span class="tag">TU</span><span class="tag">OE</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/oncology" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Cardiovascular -->
+      <div class="ta-card" data-ta="cardiovascular" data-search="cardiovascular cardiac heart sdtm taug ecg">
+        <div class="ta-icon" style="background: rgba(239,68,68,0.12);">❤️</div>
+        <div class="ta-title" style="color: #ef4444;">Cardiovascular</div>
+        <div class="ta-version">TAUG-CV v1.0 | 2019</div>
+        <div class="ta-desc">Cardiac safety assessments, ECG findings, vital signs, CV outcomes. Covers adjudication of cardiovascular events and endpoint classifications.</div>
+        <div class="ta-domains"><span class="tag">EG</span><span class="tag">CV</span><span class="tag">VS</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/cardiovascular" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Diabetes -->
+      <div class="ta-card" data-ta="metabolic" data-search="diabetes glucose HbA1c metabolic endocrine sdtm taug">
+        <div class="ta-icon" style="background: rgba(251,191,36,0.12);">🩸</div>
+        <div class="ta-title" style="color: #f59e0b;">Diabetes</div>
+        <div class="ta-version">TAUG-Diabetes v2.0 | 2018</div>
+        <div class="ta-desc">Glucose monitoring, HbA1c, insulin data, hypoglycemic events, and continuous glucose monitoring (CGM) device data integration.</div>
+        <div class="ta-domains"><span class="tag">LB</span><span class="tag">CE</span><span class="tag">DD</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/diabetes" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Infectious Disease -->
+      <div class="ta-card" data-ta="infectious" data-search="infectious disease virology HIV microbiology sdtm taug">
+        <div class="ta-icon" style="background: rgba(52,211,153,0.12);">🦠</div>
+        <div class="ta-title" style="color: #10b981;">Infectious Disease</div>
+        <div class="ta-version">TAUG-ID v1.0 | 2017</div>
+        <div class="ta-desc">Microbiology susceptibility testing, pathogen identification, antimicrobial therapy, and response assessments for bacterial and viral trials.</div>
+        <div class="ta-domains"><span class="tag">MB</span><span class="tag">MS</span><span class="tag">IS</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/infectious-disease" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Neuroscience -->
+      <div class="ta-card" data-ta="neuro" data-search="neuroscience alzheimer parkinson cognitive CNS sdtm taug">
+        <div class="ta-icon" style="background: rgba(167,139,250,0.12);">🧠</div>
+        <div class="ta-title" style="color: #a78bfa;">Neuroscience</div>
+        <div class="ta-version">TAUG-Neuro v1.0 | 2020</div>
+        <div class="ta-desc">Cognitive assessments, neuroimaging data, disease-specific rating scales (ADAS-Cog, UPDRS, MMSE), and wearable sensor data for CNS trials.</div>
+        <div class="ta-domains"><span class="tag">QS</span><span class="tag">NI</span><span class="tag">FA</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/neuroscience" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Vaccines -->
+      <div class="ta-card" data-ta="infectious" data-search="vaccines immunization vaccination immunology sdtm taug">
+        <div class="ta-icon" style="background: rgba(56,189,248,0.12);">💉</div>
+        <div class="ta-title" style="color: #38bdf8;">Vaccines</div>
+        <div class="ta-version">TAUG-Vaccines v1.1 | 2021</div>
+        <div class="ta-desc">Immunogenicity assessment, antibody titers, solicited and unsolicited adverse events, serology results, and reactogenicity data collection.</div>
+        <div class="ta-domains"><span class="tag">IS</span><span class="tag">SR</span><span class="tag">AE</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/vaccines" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Dyslipidemia -->
+      <div class="ta-card" data-ta="metabolic" data-search="dyslipidemia cholesterol lipid cardiovascular metabolic sdtm taug">
+        <div class="ta-icon" style="background: rgba(251,146,60,0.12);">🫀</div>
+        <div class="ta-title" style="color: #fb923c;">Dyslipidemia</div>
+        <div class="ta-version">TAUG-Dyslipi v1.0 | 2017</div>
+        <div class="ta-desc">LDL/HDL/triglyceride measurements, lipid panel results, statin therapy data, and lipid-related adverse event classification.</div>
+        <div class="ta-domains"><span class="tag">LB</span><span class="tag">CM</span><span class="tag">CV</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/dyslipidemia" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Ophthalmology -->
+      <div class="ta-card" data-ta="all-other" data-search="ophthalmology eye retina vision ocular sdtm taug">
+        <div class="ta-icon" style="background: rgba(14,165,233,0.12);">👁️</div>
+        <div class="ta-title" style="color: #0ea5e9;">Ophthalmology</div>
+        <div class="ta-version">TAUG-Ophthalmology v1.1 | 2018</div>
+        <div class="ta-desc">Visual acuity testing (ETDRS, BCVA), intraocular pressure, retinal imaging assessments, and ophthalmic adverse event grading.</div>
+        <div class="ta-domains"><span class="tag">OE</span><span class="tag">FA</span><span class="tag">QS</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/ophthalmology" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Rheumatoid Arthritis -->
+      <div class="ta-card" data-ta="all-other" data-search="rheumatoid arthritis RA musculoskeletal ACR sdtm taug">
+        <div class="ta-icon" style="background: rgba(244,114,182,0.12);">🦴</div>
+        <div class="ta-title" style="color: #f472b6;">Rheumatoid Arthritis</div>
+        <div class="ta-version">TAUG-RA v2.0 | 2022</div>
+        <div class="ta-desc">Joint assessments, ACR/EULAR response criteria, tender/swollen joint counts, DAS28 scores, and patient-reported outcomes for RA trials.</div>
+        <div class="ta-domains"><span class="tag">PE</span><span class="tag">QS</span><span class="tag">CE</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/rheumatoid-arthritis" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Renal Disease -->
+      <div class="ta-card" data-ta="metabolic" data-search="renal kidney disease CKD GFR nephrology sdtm taug">
+        <div class="ta-icon" style="background: rgba(45,212,191,0.12);">🫘</div>
+        <div class="ta-title" style="color: #2dd4bf;">Renal Disease</div>
+        <div class="ta-version">TAUG-Renal v1.0 | 2019</div>
+        <div class="ta-desc">eGFR measurements, creatinine clearance, proteinuria, renal biopsy results, and dialysis-related data for chronic kidney disease studies.</div>
+        <div class="ta-domains"><span class="tag">LB</span><span class="tag">UR</span><span class="tag">PE</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/renal" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Respiratory -->
+      <div class="ta-card" data-ta="all-other" data-search="respiratory asthma COPD lung pulmonary FEV1 sdtm taug">
+        <div class="ta-icon" style="background: rgba(99,102,241,0.12);">🫁</div>
+        <div class="ta-title" style="color: #6366f1;">Respiratory</div>
+        <div class="ta-version">TAUG-Resp v1.0 | 2016</div>
+        <div class="ta-desc">Spirometry (FEV1, FVC), peak expiratory flow, bronchodilator reversibility, exacerbation data, and patient-reported outcomes for asthma/COPD.</div>
+        <div class="ta-domains"><span class="tag">LB</span><span class="tag">PE</span><span class="tag">QS</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/respiratory" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Analgesic -->
+      <div class="ta-card" data-ta="neuro" data-search="analgesic pain NRS VAS analgesia sdtm taug">
+        <div class="ta-icon" style="background: rgba(251,191,36,0.12);">💊</div>
+        <div class="ta-title" style="color: #fbbf24;">Analgesic Studies</div>
+        <div class="ta-version">TAUG-Analgesic v1.0 | 2020</div>
+        <div class="ta-desc">Pain intensity scales (NRS, VAS, NPS), rescue medication use, patient global assessment, and functional outcomes for analgesic drug trials.</div>
+        <div class="ta-domains"><span class="tag">QS</span><span class="tag">CM</span><span class="tag">FA</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/analgesic" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Virology -->
+      <div class="ta-card" data-ta="infectious" data-search="virology HIV HCV viral load antiviral sdtm taug">
+        <div class="ta-icon" style="background: rgba(52,211,153,0.12);">🧫</div>
+        <div class="ta-title" style="color: #34d399;">Virology</div>
+        <div class="ta-version">TAUG-Virology v1.0 | 2016</div>
+        <div class="ta-desc">Viral load measurements, CD4 counts, antiviral resistance testing, RNA/DNA quantification for HIV, HCV, HBV, and other viral disease trials.</div>
+        <div class="ta-domains"><span class="tag">LB</span><span class="tag">MB</span><span class="tag">MS</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/virology" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Dermatology -->
+      <div class="ta-card" data-ta="all-other" data-search="dermatology skin PASI psoriasis atopic eczema sdtm taug">
+        <div class="ta-icon" style="background: rgba(251,146,60,0.12);">🩹</div>
+        <div class="ta-title" style="color: #f97316;">Dermatology</div>
+        <div class="ta-version">TAUG-Derma v1.0 | 2021</div>
+        <div class="ta-desc">Skin lesion assessments (PASI, EASI, IGA), photography data, wound healing measurements, and disease-specific response criteria for dermatology trials.</div>
+        <div class="ta-domains"><span class="tag">PE</span><span class="tag">QS</span><span class="tag">OE</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/dermatology" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Liver Disease -->
+      <div class="ta-card" data-ta="metabolic" data-search="liver hepatology NAFLD NASH cirrhosis biopsy sdtm taug">
+        <div class="ta-icon" style="background: rgba(234,179,8,0.12);">🫀</div>
+        <div class="ta-title" style="color: #eab308;">Liver Disease (NASH/NAFLD)</div>
+        <div class="ta-version">TAUG-Liver v1.0 | 2022</div>
+        <div class="ta-desc">Liver biopsy histology scoring (NAS, Ishak), hepatic imaging, liver function panel standardization, and fibrosis staging data for NASH/NAFLD trials.</div>
+        <div class="ta-domains"><span class="tag">LB</span><span class="tag">MI</span><span class="tag">FA</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/liver-disease" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Pain -->
+      <div class="ta-card" data-ta="neuro" data-search="pain chronic fibromyalgia neuropathy patient reported sdtm taug">
+        <div class="ta-icon" style="background: rgba(239,68,68,0.12);">⚡</div>
+        <div class="ta-title" style="color: #ef4444;">Chronic Pain</div>
+        <div class="ta-version">TAUG-Pain v1.0 | 2019</div>
+        <div class="ta-desc">Patient-reported pain outcomes, pain diaries, neuropathic pain assessment tools (NPRS, BPI), and functionality assessments for pain management trials.</div>
+        <div class="ta-domains"><span class="tag">QS</span><span class="tag">DD</span><span class="tag">FA</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/pain" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Hematology -->
+      <div class="ta-card" data-ta="oncology" data-search="hematology blood cancer leukemia lymphoma myeloma sdtm taug">
+        <div class="ta-icon" style="background: rgba(239,68,68,0.12);">🩺</div>
+        <div class="ta-title" style="color: #ef4444;">Hematology / Blood Cancers</div>
+        <div class="ta-version">TAUG-Hema v1.0 | 2021</div>
+        <div class="ta-desc">Complete blood count, bone marrow assessments, response criteria (CR/PR/SD), transfusion data, and MRD testing for leukemia, lymphoma, and myeloma trials.</div>
+        <div class="ta-domains"><span class="tag">LB</span><span class="tag">RS</span><span class="tag">CE</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/hematology" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- GI Disease -->
+      <div class="ta-card" data-ta="all-other" data-search="gastrointestinal IBD Crohn ulcerative colitis GI sdtm taug">
+        <div class="ta-icon" style="background: rgba(168,85,247,0.12);">🔬</div>
+        <div class="ta-title" style="color: #a855f7;">Gastrointestinal / IBD</div>
+        <div class="ta-version">TAUG-GI v1.0 | 2018</div>
+        <div class="ta-desc">Endoscopy scores, stool frequency, IBD disease activity indices (CDAI, Mayo Score), and mucosal healing data for Crohn's and ulcerative colitis trials.</div>
+        <div class="ta-domains"><span class="tag">PE</span><span class="tag">OE</span><span class="tag">QS</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/gastrointestinal" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Breast Cancer -->
+      <div class="ta-card" data-ta="oncology" data-search="breast cancer oncology tumor RECIST sdtm taug">
+        <div class="ta-icon" style="background: rgba(236,72,153,0.12);">🎗️</div>
+        <div class="ta-title" style="color: #ec4899;">Breast Cancer</div>
+        <div class="ta-version">TAUG-BC v1.0 | 2022</div>
+        <div class="ta-desc">Breast-specific tumor measurements, pathological response, hormone receptor status, HER2 testing, and patient-reported outcomes specific to breast cancer trials.</div>
+        <div class="ta-domains"><span class="tag">TU</span><span class="tag">TR</span><span class="tag">RS</span><span class="tag">LB</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/breast-cancer" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Pediatric -->
+      <div class="ta-card" data-ta="all-other" data-search="pediatric children neonatal growth development sdtm taug">
+        <div class="ta-icon" style="background: rgba(56,189,248,0.12);">👶</div>
+        <div class="ta-title" style="color: #38bdf8;">Pediatric Trials</div>
+        <div class="ta-version">TAUG-Peds v1.0 | 2020</div>
+        <div class="ta-desc">Growth parameters, developmental milestones, age-appropriate dosing data, Tanner staging, and pediatric-specific safety reporting in clinical trials.</div>
+        <div class="ta-domains"><span class="tag">PE</span><span class="tag">VS</span><span class="tag">LB</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/pediatric" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Allergy -->
+      <div class="ta-card" data-ta="all-other" data-search="allergy immunology anaphylaxis hypersensitivity sdtm taug">
+        <div class="ta-icon" style="background: rgba(20,184,166,0.12);">🌿</div>
+        <div class="ta-title" style="color: #14b8a6;">Allergy & Immunology</div>
+        <div class="ta-version">TAUG-AI v1.0 | 2021</div>
+        <div class="ta-desc">Allergy skin tests, IgE levels, allergen-specific immunotherapy data, challenge test results, and hypersensitivity reaction grading.</div>
+        <div class="ta-domains"><span class="tag">IS</span><span class="tag">LB</span><span class="tag">AE</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/allergy-immunology" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+      <!-- Prostate Cancer -->
+      <div class="ta-card" data-ta="oncology" data-search="prostate cancer PSA urology oncology sdtm taug">
+        <div class="ta-icon" style="background: rgba(99,102,241,0.12);">🔵</div>
+        <div class="ta-title" style="color: #818cf8;">Prostate Cancer</div>
+        <div class="ta-version">TAUG-PC v1.0 | 2023</div>
+        <div class="ta-desc">PSA measurements, bone scan assessments, prostate-specific response criteria (PCWG3), and patient-reported outcomes for prostate cancer trials.</div>
+        <div class="ta-domains"><span class="tag">LB</span><span class="tag">RS</span><span class="tag">TU</span></div>
+        <div class="card-footer" style="margin-top:1rem; padding-top:0.8rem; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <a href="https://www.cdisc.org/standards/therapeutic-areas/prostate-cancer" target="_blank" class="card-link">View Guide →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ CDISC CT ══════════ -->
+  <section id="cdisc-ct" class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Controlled Terminology</div>
+        <div class="section-desc">CDISC NCI Thesaurus-based controlled terminology packages — released quarterly</div>
+      </div>
+    </div>
+    <div class="info-panel">
+      <div class="info-icon">ℹ️</div>
+      <div class="info-text"><strong>CDISC Controlled Terminology (CT)</strong> is developed in collaboration with the NCI Enterprise Vocabulary Services (EVS). Packages are released quarterly and are applicable to SDTM, CDASH, ADaM, and Protocol standards. Always use the version that aligns with your SDTM IG version.</div>
+    </div>
+    <div class="ct-table-wrap">
+      <table id="ctTable">
+        <thead>
+          <tr>
+            <th>Package Version</th>
+            <th>Release Date</th>
+            <th>Aligned Standard</th>
+            <th>Key Updates</th>
+            <th>Package</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-search="ct 2024-09-27 sdtm 2024 latest">
+            <td class="td-mono">2024-09-27</td>
+            <td class="td-date">Sep 27, 2024</td>
+            <td><span class="version-badge badge-latest">LATEST</span></td>
+            <td class="td-note">New SDTM & CDASH codelist terms, updated oncology & NI terminology, NCI EVS alignment Q3 2024</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2024-06-28 sdtm 2024">
+            <td class="td-mono">2024-06-28</td>
+            <td class="td-date">Jun 28, 2024</td>
+            <td><span class="version-badge badge-green">2024 Q2</span></td>
+            <td class="td-note">Added terms for rare disease domains, updated LBTEST codelist, new VSTESTCD terms</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2024-03-29 sdtm 2024">
+            <td class="td-mono">2024-03-29</td>
+            <td class="td-date">Mar 29, 2024</td>
+            <td><span class="version-badge badge-green">2024 Q1</span></td>
+            <td class="td-note">Updated ADaM CT, new MHBODSYS terms, expanded SDTM oncology codelists</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2023-12-15 sdtm 2023">
+            <td class="td-mono">2023-12-15</td>
+            <td class="td-date">Dec 15, 2023</td>
+            <td><span class="version-badge badge-blue">2023 Q4</span></td>
+            <td class="td-note">Added new EPOCH terms, updated UNIT codelist, new COG pediatric oncology terms</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2023-09-29 sdtm 2023">
+            <td class="td-mono">2023-09-29</td>
+            <td class="td-date">Sep 29, 2023</td>
+            <td><span class="version-badge badge-blue">2023 Q3</span></td>
+            <td class="td-note">Updated LBTOX codelist, added TUFIND & TUORRES terms, neuroscience CT additions</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2023-06-30 sdtm 2023">
+            <td class="td-mono">2023-06-30</td>
+            <td class="td-date">Jun 30, 2023</td>
+            <td><span class="version-badge badge-blue">2023 Q2</span></td>
+            <td class="td-note">New CDASH terms, expanded QNAM terms, updated cardiovascular response codelists</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2023-03-31 sdtm 2023">
+            <td class="td-mono">2023-03-31</td>
+            <td class="td-date">Mar 31, 2023</td>
+            <td><span class="version-badge badge-blue">2023 Q1</span></td>
+            <td class="td-note">Alignment with SDTM IG 3.5, new BRTHMO/BRTHDTC terms, updated RACE codelist</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2022-12-16 sdtm 2022">
+            <td class="td-mono">2022-12-16</td>
+            <td class="td-date">Dec 16, 2022</td>
+            <td><span class="version-badge badge-purple">2022 Q4</span></td>
+            <td class="td-note">New oncology biomarker terms, updated SDTM v1.8 CT alignment, EGTESTCD additions</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2022-09-30 sdtm 2022">
+            <td class="td-mono">2022-09-30</td>
+            <td class="td-date">Sep 30, 2022</td>
+            <td><span class="version-badge badge-purple">2022 Q3</span></td>
+            <td class="td-note">Added COVID-19 related terms, updated MHTERM codelists, new AGEGRNHI terms</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2022-06-24 sdtm 2022">
+            <td class="td-mono">2022-06-24</td>
+            <td class="td-date">Jun 24, 2022</td>
+            <td><span class="version-badge badge-purple">2022 Q2</span></td>
+            <td class="td-note">Updated PKTESTCD, new vaccine terms, expanded DSDECOD codelist</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2022-03-25 sdtm 2022">
+            <td class="td-mono">2022-03-25</td>
+            <td class="td-date">Mar 25, 2022</td>
+            <td><span class="version-badge badge-purple">2022 Q1</span></td>
+            <td class="td-note">Infectious disease updates, new FATEST codelist terms, expanded NCI EVS mapping</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2021-12-17 sdtm 2021">
+            <td class="td-mono">2021-12-17</td>
+            <td class="td-date">Dec 17, 2021</td>
+            <td><span class="version-badge badge-gold">2021 Q4</span></td>
+            <td class="td-note">Updated TSPARMCD terms, new pediatric dosing terms, ophthalmology codelist expansions</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2021-09-24 sdtm 2021">
+            <td class="td-mono">2021-09-24</td>
+            <td class="td-date">Sep 24, 2021</td>
+            <td><span class="version-badge badge-gold">2021 Q3</span></td>
+            <td class="td-note">Allergy & immunology terms added, new RSSCAT values, updated Protocol CT</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2021-06-25 sdtm 2021">
+            <td class="td-mono">2021-06-25</td>
+            <td class="td-date">Jun 25, 2021</td>
+            <td><span class="version-badge badge-gold">2021 Q2</span></td>
+            <td class="td-note">Expanded QSTEST for PRO instruments, new VISIT type terms, SDTM IG 3.4 alignment updates</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2021-03-26 sdtm 2021">
+            <td class="td-mono">2021-03-26</td>
+            <td class="td-date">Mar 26, 2021</td>
+            <td><span class="version-badge badge-gold">2021 Q1</span></td>
+            <td class="td-note">New CDASH & ADaM codelists, COVID-19 exposure terms, updated TUORRES</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2020-11-06 sdtm 2020">
+            <td class="td-mono">2020-11-06</td>
+            <td class="td-date">Nov 06, 2020</td>
+            <td><span class="version-badge badge-orange">2020 Q4</span></td>
+            <td class="td-note">First CT package with COVID-19 specific terms, updated SCTESTCD, new IS immune terms</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2020-06-26 sdtm 2020">
+            <td class="td-mono">2020-06-26</td>
+            <td class="td-date">Jun 26, 2020</td>
+            <td><span class="version-badge badge-orange">2020 Q2</span></td>
+            <td class="td-note">SDTM IG 3.4 support, new MSCAT & MSRESULT terms, expanded VSORRES units</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2020-03-27 sdtm 2020">
+            <td class="td-mono">2020-03-27</td>
+            <td class="td-date">Mar 27, 2020</td>
+            <td><span class="version-badge badge-orange">2020 Q1</span></td>
+            <td class="td-note">Renal disease domain terms, new TSPARMCD parameters, updated LBTESTCD for CBC</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2019-12-20 sdtm 2019">
+            <td class="td-mono">2019-12-20</td>
+            <td class="td-date">Dec 20, 2019</td>
+            <td><span class="version-badge badge-orange">2019 Q4</span></td>
+            <td class="td-note">New EGTEST & EGREASND terms, updated AEREL codelist, added TOXGR NCI CTCAE v5.0</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2019-09-27 sdtm 2019">
+            <td class="td-mono">2019-09-27</td>
+            <td class="td-date">Sep 27, 2019</td>
+            <td><span class="version-badge badge-orange">2019 Q3</span></td>
+            <td class="td-note">Expanded MHBODSYS, new FAOBJ terms, updated rheumatoid arthritis CT terms</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2019-06-28 sdtm 2019">
+            <td class="td-mono">2019-06-28</td>
+            <td class="td-date">Jun 28, 2019</td>
+            <td><span class="version-badge badge-orange">2019 Q2</span></td>
+            <td class="td-note">Ophthalmology CT additions, new cardiovascular outcome terms, updated EGDTC guidance</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2019-03-29 sdtm 2019">
+            <td class="td-mono">2019-03-29</td>
+            <td class="td-date">Mar 29, 2019</td>
+            <td><span class="version-badge badge-orange">2019 Q1</span></td>
+            <td class="td-note">New PCTESTCD terms for PK assay, respiratory CT expansions, SUPPDS term additions</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2018-12-21 sdtm 2018">
+            <td class="td-mono">2018-12-21</td>
+            <td class="td-date">Dec 21, 2018</td>
+            <td><span class="version-badge badge-blue">2018 Q4</span></td>
+            <td class="td-note">New CETERM codelist, SDTM IG 3.3 alignment updates, expanded DSDECOD terms</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2018-09-28 sdtm 2018">
+            <td class="td-mono">2018-09-28</td>
+            <td class="td-date">Sep 28, 2018</td>
+            <td><span class="version-badge badge-blue">2018 Q3</span></td>
+            <td class="td-note">Updated diabetes terminology, new IS immunology terms, virology MBORRES expansions</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2016-09-30 sdtm 2016">
+            <td class="td-mono">2016-09-30</td>
+            <td class="td-date">Sep 30, 2016</td>
+            <td><span class="version-badge badge-purple">2016 Q3</span></td>
+            <td class="td-note">Initial addition of CDASH CT package, updated SDTM LBTESTCD for chemistry panels</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2015-12-18 sdtm 2015">
+            <td class="td-mono">2015-12-18</td>
+            <td class="td-date">Dec 18, 2015</td>
+            <td><span class="version-badge badge-green">2015 Q4</span></td>
+            <td class="td-note">Added NCI CTCAE v4.0 toxicity grades, new TOXGR codelist, SDTM IG 3.3 mapping</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2014-09-26 sdtm 2014">
+            <td class="td-mono">2014-09-26</td>
+            <td class="td-date">Sep 26, 2014</td>
+            <td><span class="version-badge badge-gold">2014 Q3</span></td>
+            <td class="td-note">First package with ADaM CT, expanded VSTESTCD, oncology domain term additions</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+          <tr data-search="ct 2013-06-28 sdtm 2013">
+            <td class="td-mono">2013-06-28</td>
+            <td class="td-date">Jun 28, 2013</td>
+            <td><span class="version-badge badge-gold">2013 Q2</span></td>
+            <td class="td-note">Realigned with NCI EVS, updated RACE & ETHNIC codelists for ICH E5 compliance</td>
+            <td><a href="https://www.cdisc.org/standards/terminology/controlled-terminology" class="card-link" target="_blank">Download →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">
+    CDISC Hub — Life Science Standards Reference Portal<br>
+    All standards © <a href="https://www.cdisc.org" target="_blank">CDISC</a>. This portal is an unofficial reference aggregator. Always verify against official CDISC publications.<br>
+    Controlled Terminology developed in collaboration with <a href="https://evs.nci.nih.gov" target="_blank">NCI Enterprise Vocabulary Services (EVS)</a>.
+  </div>
+  <div class="footer-links">
+    <a href="https://www.cdisc.org/standards/foundational/sdtm" target="_blank">SDTM</a>
+    <a href="https://www.cdisc.org/standards/foundational/adam" target="_blank">ADaM</a>
+    <a href="https://www.cdisc.org/standards/terminology" target="_blank">Terminology</a>
+    <a href="https://www.cdisc.org/standards/therapeutic-areas" target="_blank">TAUG</a>
+    <a href="https://www.fda.gov/industry/study-data-standards-resources" target="_blank">FDA Standards</a>
+  </div>
+</footer>
+
+<script>
+  // ── TAB SWITCHING ──
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('globalSearch').value = '';
+    filterTA('all', document.querySelector('.filter-btn'));
+    clearSearch();
+  }
+
+  // ── GLOBAL SEARCH ──
+  document.getElementById('globalSearch').addEventListener('input', function() {
+    const q = this.value.toLowerCase().trim();
+    const activeSection = document.querySelector('.section.active').id;
+
+    if (activeSection === 'cdisc-ct') {
+      document.querySelectorAll('#ctTable tbody tr').forEach(row => {
+        const text = (row.textContent + (row.dataset.search || '')).toLowerCase();
+        row.classList.toggle('hidden', q && !text.includes(q));
+      });
+    } else if (activeSection === 'ta-guides') {
+      document.querySelectorAll('#taGrid .ta-card').forEach(card => {
+        const text = (card.textContent + (card.dataset.search || '')).toLowerCase();
+        card.classList.toggle('hidden', q && !text.includes(q));
+      });
+    } else {
+      document.querySelectorAll('.section.active .card').forEach(card => {
+        const text = (card.textContent + (card.dataset.search || '')).toLowerCase();
+        card.classList.toggle('hidden', q && !text.includes(q));
+      });
+    }
+  });
+
+  function clearSearch() {
+    document.querySelectorAll('.hidden').forEach(el => el.classList.remove('hidden'));
+  }
+
+  // ── TA FILTER ──
+  function filterTA(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('#taGrid .ta-card').forEach(card => {
+      if (category === 'all') {
+        card.classList.remove('hidden');
+      } else {
+        const cardTA = card.dataset.ta || '';
+        card.classList.toggle('hidden', cardTA !== category);
+      }
+    });
+  }
+</script>
+</body>
+</html>
